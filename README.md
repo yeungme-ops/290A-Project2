@@ -35,9 +35,9 @@ The data is **not stored in this repo**. On the first run `main.py` downloads it
 
 | Model | Precision | Recall | F1 |
 |---|---|---|---|
-| Best model: Words: Neural network | 0.991 | 0.878 | 0.931 |
-| Best hand-made: Hand-made: Gradient boosting | 0.952 | 0.901 | 0.926 |
-| Always "ham" | 0 | 0 | 0 |
+| Best model: Logistic Regression (threshold 0.2) | 0.919 | 0.954 | 0.936 |
+| Best NLP model: Word pairs | 1.000 | 0.740 | 0.851 |
+| Always "ham" | 0 (no spam flagged) | 0 | 0 |
 
 Add: the best model with its 95% interval, the epoch where the network's validation loss was lowest, and the near-duplicate result.
 
