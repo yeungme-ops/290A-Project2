@@ -14,29 +14,7 @@ Can a simple model flag spam text messages while rarely flagging real ones? Do t
 - Source paper: Almeida, Gómez Hidalgo and Yamakami (2011), *Contributions to the Study of SMS Spam Filtering: New Collection and Results*, ACM DocEng. Check the UCI page for the license before redistributing the file.
 - Limits: the messages are from about 2011 and mostly UK and Singapore; today's scam texts (short links, delivery notices) are barely represented. Results here say little about modern spam.
 
-The data is **not stored in this repo**. On the first run `main.py` downloads it (about 200 KB) with `kagglehub`. To work offline, put `spam.csv` in a `data/` folder or pass `--data path/to/spam.csv`. The file is not UTF-8, so it is read with `encoding="latin-1"`.
-
-## How to run
-
-```
-conda env create -f environment.yml
-conda activate spam-project
-python main.py
-```
-
-Or without conda: `pip install -r requirements.txt` then `python main.py`.
-
-- `python main.py --quick` uses tiny search grids, for a fast check that everything works.
-- `python main.py --data path/to/spam.csv` uses a local copy of the data.
-
-A full run takes a few minutes at most and needs no display. Everything is written to `outputs/`:
-
-| File | Contents |
-|---|---|
-| `outputs/results.md` | All numbers: the model table, chosen settings, intervals, checks |
-| `outputs/results.csv`, `nlp_variants.csv` | The same tables as CSV |
-| `outputs/errors.txt` | Spam the best model missed and real messages it flagged |
-| `outputs/figures/*.png` | Eight figures: EDA, loss curves, comparison, curves, importance, words, near-duplicates |
+The data is **not stored in this repo**. On the first run `main.py` downloads it (about 200 KB) with `kagglehub`. 
 
 ## Method
 
@@ -55,13 +33,11 @@ A full run takes a few minutes at most and needs no display. Everything is writt
 
 ## Results
 
-<!-- Fill this in from outputs/results.md after running: -->
-
 | Model | Precision | Recall | F1 |
 |---|---|---|---|
-| (best model on validation) | | | |
-| (best hand-made model) | | | |
-| Always "ham" | 0 (no spam flagged) | 0 | 0 |
+| Best model: Words: Neural network | 0.991 | 0.878 | 0.931 |
+| Best hand-made: Hand-made: Gradient boosting | 0.952 | 0.901 | 0.926 |
+| Always "ham" | 0 | 0 | 0 |
 
 Add: the best model with its 95% interval, the epoch where the network's validation loss was lowest, and the near-duplicate result.
 
